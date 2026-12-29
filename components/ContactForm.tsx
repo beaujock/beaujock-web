@@ -57,7 +57,7 @@ export default function ContactForm({ lang, t }: { lang: Locale; t: Dictionary }
       <Field label={c.fullName} name="fullName" autoComplete="name" required error={err.fullName} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={c.email} name="email" type="email" autoComplete="email" required error={err.email} />
-        <Field label={c.phone} name="phone" type="tel" autoComplete="tel" optional={t.order.optional} error={err.phone} />
+        <Field label={c.phone} name="phone" type="tel" autoComplete="tel" optional={c.optional} error={err.phone} />
       </div>
       <Field label={c.message} name="message" textarea rows={6} hint={c.messageHint} required error={err.message} />
 
