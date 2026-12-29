@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
 import { locales } from "./i18n";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://beaujock.com").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.beaujock.com").replace(/\/$/, "");
 export const siteName = "Beaujock Enterprises";
 
 /** Canonical + hreflang alternates for a path that exists in every language (path starts with "/" or is ""). */
