@@ -16,6 +16,7 @@ npm run build && npm start   # production
 - `app/actions.ts`: form validation; `lib/mail.ts`: email delivery (Nodemailer over SMTP).
 - `proxy.ts`: sends `/` to `/en` or `/fr` from the visitor's browser language (or their last choice).
 - SEO: per-page titles/descriptions, canonical + hreflang, Open Graph image (`public/og.png`), `sitemap.xml`, `robots.txt`, JSON-LD (business, service).
+- IndexNow: `public/<key>.txt` holds the key. After each production deploy on Vercel, `.github/workflows/indexnow.yml` runs `scripts/indexnow.mjs`, which sends every sitemap URL to Bing and other IndexNow engines. Run it by hand with `npm run indexnow`.
 
 ## Forms
 The contact form (`/[lang]/contact`) sends submissions to `WEB_BUILDER_EMAIL`.

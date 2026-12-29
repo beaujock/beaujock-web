@@ -1,0 +1,23 @@
+# After Vercel finishes deploying a commit on main (production), tell IndexNow
+# search engines (Bing and others) to recrawl every page in the sitemap.
+# Vercel reports deploys as a commit status named "Vercel", not as GitHub deployments.
+name: IndexNow
+
+on:
+  status:
+
+jobs:
+  submit:
+    if: >-
+      github.event.context == 'Vercel' &&
+      github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs
