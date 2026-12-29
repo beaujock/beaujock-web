@@ -2,9 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale } from "@/lib/i18n";
-import { packageIds, packages } from "@/lib/packages";
 import { siteName, siteUrl } from "@/lib/site";
-import PackageCard from "@/components/PackageCard";
 
 const includedIcons = [
   <path key="d" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />,
@@ -30,17 +28,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     inLanguage: lang === "fr" ? "fr-CA" : "en-CA",
     address: { "@type": "PostalAddress", addressRegion: "AB", addressCountry: "CA" },
     areaServed: "Worldwide",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: t.home.serviceTitle,
-      itemListElement: packageIds.map((id) => ({
-        "@type": "Offer",
-        name: t.packages[id].name,
-        description: t.packages[id].tagline,
-        price: packages[id].setup,
-        priceCurrency: "CAD",
-        url: `${siteUrl}/${lang}/web-presence/${id}`,
-      })),
+    makesOffer: {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: t.home.serviceTitle,
+        description: t.home.serviceLead,
+        url: `${siteUrl}/${lang}#service`,
+      },
     },
   };
 
@@ -63,15 +58,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/75">{t.home.lead}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={`/${lang}#packages`} className="btn btn-aurora">{t.home.primary}</Link>
+              <Link href={`/${lang}#service`} className="btn btn-aurora">{t.home.primary}</Link>
               <Link href={`/${lang}/contact`} className="btn btn-ghost">{t.home.secondary}</Link>
             </div>
-            <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/55">
-              <span className="font-display text-xs uppercase tracking-[0.2em]">{t.home.stackLabel}</span>
-              <span className="font-medium text-white/80">Next.js</span>
-              <span className="font-medium text-white/80">Tailwind CSS</span>
-              <span className="font-medium text-white/80">Postgres</span>
-            </p>
+            <p className="mt-10 font-display text-xs uppercase tracking-[0.2em] text-white/55">{t.home.stackLabel}</p>
           </div>
           <div className="relative mx-auto hidden w-full max-w-sm lg:block">
             <div aria-hidden className="absolute inset-6 rounded-full bg-aurora opacity-40 blur-3xl" />
@@ -82,7 +72,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Service */}
-      <section className="container-site py-20 sm:py-24" aria-labelledby="service-title">
+      <section id="service" className="container-site scroll-mt-20 py-20 sm:py-24" aria-labelledby="service-title">
         <div className="max-w-3xl">
           <p className="eyebrow">{t.home.serviceEyebrow}</p>
           <h2 id="service-title" className="mt-3 text-3xl font-bold sm:text-4xl">{t.home.serviceTitle}</h2>
@@ -104,44 +94,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* Packages */}
-      <section id="packages" className="scroll-mt-20 bg-white py-20 sm:py-24" aria-labelledby="packages-title">
+      {/* Process */}
+      <section className="bg-white py-20 sm:py-24" aria-labelledby="process-title">
         <div className="container-site">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">{t.home.packagesEyebrow}</p>
-            <h2 id="packages-title" className="mt-3 text-3xl font-bold sm:text-4xl">{t.home.packagesTitle}</h2>
-            <p className="mt-4 text-muted">{t.home.packagesLead}</p>
-          </div>
-          <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-            {packageIds.map((id) => (
-              <PackageCard key={id} pkg={packages[id]} lang={lang} t={t} highlight={id === "beaver-dam"} />
+          <p className="eyebrow">{t.home.processEyebrow}</p>
+          <h2 id="process-title" className="mt-3 text-3xl font-bold sm:text-4xl">{t.home.processTitle}</h2>
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {t.home.process.map((step, i) => (
+              <li key={step.title} className="relative">
+                <span className="font-display text-5xl font-bold text-aurora">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
+                <p className="mt-2 text-sm text-muted">{step.text}</p>
+              </li>
             ))}
-          </div>
-          <p className="mt-8 text-center text-sm text-muted">
-            <Link href={`/${lang}/web-presence`} className="font-semibold text-deep-cyan underline-offset-4 hover:underline">
-              {t.webPresence.title} →
-            </Link>
-          </p>
+          </ol>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="container-site py-20 sm:py-24" aria-labelledby="process-title">
-        <p className="eyebrow">{t.home.processEyebrow}</p>
-        <h2 id="process-title" className="mt-3 text-3xl font-bold sm:text-4xl">{t.home.processTitle}</h2>
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {t.home.process.map((step, i) => (
-            <li key={step.title} className="relative">
-              <span className="font-display text-5xl font-bold text-aurora">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-lg font-bold">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       {/* Personalized CTA */}
-      <section className="container-site pb-24">
+      <section className="container-site py-24">
         <div className="relative isolate overflow-hidden rounded-3xl bg-night px-6 py-14 text-center sm:px-14">
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-aurora-magenta/30 blur-3xl" />
           <div aria-hidden className="absolute -bottom-24 -left-20 -z-10 h-72 w-72 rounded-full bg-aurora-cyan/25 blur-3xl" />

@@ -5,8 +5,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   const links = [
-    { href: `/${lang}/web-presence`, label: t.nav.webPresence },
-    { href: `/${lang}#packages`, label: t.nav.packages },
+    { href: `/${lang}#service`, label: t.nav.webPresence },
     { href: `/${lang}/contact`, label: t.nav.contact },
   ];
   return (
@@ -30,7 +29,7 @@ export default function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher lang={lang} label={t.nav.switchTo} title={t.nav.switchLabel} />
-          <Link href={`/${lang}/web-presence`} className="btn btn-primary hidden !py-2.5 lg:inline-flex">
+          <Link href={`/${lang}/contact`} className="btn btn-primary hidden !py-2.5 lg:inline-flex">
             {t.nav.cta}
           </Link>
           <details className="group relative md:hidden">
@@ -44,7 +43,7 @@ export default function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
                   {l.label}
                 </Link>
               ))}
-              <Link href={`/${lang}/web-presence`} className="btn btn-primary mt-2 w-full">{t.nav.cta}</Link>
+              <Link href={`/${lang}/contact`} className="btn btn-primary mt-2 w-full">{t.nav.cta}</Link>
             </nav>
           </details>
         </div>

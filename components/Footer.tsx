@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Dictionary } from "@/dictionaries";
 import type { Locale } from "@/lib/i18n";
-import { packageIds } from "@/lib/packages";
 
 export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
@@ -17,10 +16,7 @@ export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div>
           <h2 className="font-display text-sm font-bold text-white">{t.footer.services}</h2>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><Link className="hover:text-aurora-cyan" href={`/${lang}/web-presence`}>{t.nav.webPresence}</Link></li>
-            {packageIds.map((id) => (
-              <li key={id}><Link className="hover:text-aurora-cyan" href={`/${lang}/web-presence/${id}`}>{t.packages[id].name}</Link></li>
-            ))}
+            <li><Link className="hover:text-aurora-cyan" href={`/${lang}#service`}>{t.nav.webPresence}</Link></li>
           </ul>
         </div>
         <div>

@@ -12,12 +12,11 @@ npm run build && npm start   # production
 
 ## Where things are
 - `dictionaries/en.ts`, `dictionaries/fr.ts`: all page text. Edit wording here.
-- `lib/packages.ts`: package prices, page/database/subdomain limits, page suggestions on each form.
-- `app/[lang]/`: pages (home, web-presence, web-presence/[package] order forms, contact).
+- `app/[lang]/`: pages (home with the Web Presence service, contact). Old `/web-presence` links redirect to home (`next.config.ts`).
 - `app/actions.ts`: form validation; `lib/mail.ts`: email delivery (Nodemailer over SMTP).
 - `proxy.ts`: sends `/` to `/en` or `/fr` from the visitor's browser language (or their last choice).
-- SEO: per-page titles/descriptions, canonical + hreflang, Open Graph image (`public/og.png`), `sitemap.xml`, `robots.txt`, JSON-LD (business, services, FAQ).
+- SEO: per-page titles/descriptions, canonical + hreflang, Open Graph image (`public/og.png`), `sitemap.xml`, `robots.txt`, JSON-LD (business, service).
 
 ## Forms
-Each package button opens `/[lang]/web-presence/<package>`. Submissions go to `WEB_BUILDER_EMAIL`.
+The contact form (`/[lang]/contact`) sends submissions to `WEB_BUILDER_EMAIL`.
 Set the `SMTP_*` variables (see `.env.example`) for real delivery. Without `SMTP_HOST`, dev prints the email to the console and production shows an error to the visitor.
